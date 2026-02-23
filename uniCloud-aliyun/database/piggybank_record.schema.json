@@ -1,0 +1,26 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "baby_id", "type", "amount", "date"],
+  "permission": {
+    "read": "doc.user_id == auth.uid",
+    "create": "auth.uid != null",
+    "update": "doc.user_id == auth.uid",
+    "delete": "doc.user_id == auth.uid"
+  },
+  "properties": {
+    "_id": { "description": "ID" },
+    "user_id": { "bsonType": "string", "description": "用户ID", "foreignKey": "uni-id-users._id" },
+    "baby_id": { "bsonType": "string", "description": "宝宝ID", "foreignKey": "baby._id" },
+    "type": { "bsonType": "string", "description": "类型", "enum": ["income", "expense"] },
+    "source": {
+      "bsonType": "string",
+      "description": "来源",
+      "enum": ["lucky_money", "gift", "allowance", "other"]
+    },
+    "amount": { "bsonType": "double", "description": "金额" },
+    "title": { "bsonType": "string", "description": "标题" },
+    "remark": { "bsonType": "string", "description": "备注" },
+    "date": { "bsonType": "string", "description": "日期 YYYY-MM-DD" },
+    "created_at": { "bsonType": "timestamp", "description": "创建时间" }
+  }
+}

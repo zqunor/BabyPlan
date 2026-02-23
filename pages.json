@@ -1,0 +1,134 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "宝贝计划",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/expense/index",
+      "style": {
+        "navigationBarTitleText": "记一笔"
+      }
+    },
+    {
+      "path": "pages/piggybank/index",
+      "style": {
+        "navigationBarTitleText": "小金库"
+      }
+    },
+    {
+      "path": "pages/milestone/index",
+      "style": {
+        "navigationBarTitleText": "成长记录"
+      }
+    },
+    {
+      "path": "pages/statistics/index",
+      "style": {
+        "navigationBarTitleText": "统计分析"
+      }
+    },
+    {
+      "path": "pages/baby/index",
+      "style": {
+        "navigationBarTitleText": "宝宝管理"
+      }
+    },
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/baby/add",
+      "style": {
+        "navigationBarTitleText": "添加宝宝"
+      }
+    },
+    {
+      "path": "pages/piggybank/add",
+      "style": {
+        "navigationBarTitleText": "存钱罐"
+      }
+    },
+    {
+      "path": "pages/milestone/add",
+      "style": {
+        "navigationBarTitleText": "添加记录"
+      }
+    },
+    {
+      "path": "pages/expense/list",
+      "style": {
+        "navigationBarTitleText": "支出明细"
+      }
+    },
+    {
+      "path": "pages/expense/smart",
+      "style": {
+        "navigationBarTitleText": "智能记账"
+      }
+    },
+    {
+      "path": "pages/settings/index",
+      "style": {
+        "navigationBarTitleText": "设置"
+      }
+    },
+    {
+      "path": "pages/import/index",
+      "style": {
+        "navigationBarTitleText": "批量导入"
+      }
+    },
+    {
+      "path": "pages/about/index",
+      "style": {
+        "navigationBarTitleText": "关于"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "宝贝计划",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF6B9D",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tabbar/home.png",
+        "selectedIconPath": "static/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/milestone/index",
+        "text": "成长",
+        "iconPath": "static/tabbar/milestone.png",
+        "selectedIconPath": "static/tabbar/milestone-active.png"
+      },
+      {
+        "pagePath": "pages/statistics/index",
+        "text": "统计",
+        "iconPath": "static/tabbar/statistics.png",
+        "selectedIconPath": "static/tabbar/statistics-active.png"
+      },
+      {
+        "pagePath": "pages/baby/index",
+        "text": "我的",
+        "iconPath": "static/tabbar/mine.png",
+        "selectedIconPath": "static/tabbar/mine-active.png"
+      }
+    ]
+  }
+}

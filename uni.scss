@@ -1,0 +1,46 @@
+/* uni-app 全局 SCSS 变量 */
+
+/* 主题色 */
+$primary-color: #FF6B9D;
+$primary-light: #FFA5C0;
+$primary-gradient: linear-gradient(135deg, #FF6B9D 0%, #FFA5C0 100%);
+
+/* 功能色 */
+$success-color: #52C41A;
+$warning-color: #FAAD14;
+$danger-color: #F5222D;
+$info-color: #1890FF;
+
+/* 中性色 */
+$text-color: #333333;
+$text-color-secondary: #666666;
+$text-color-placeholder: #999999;
+$border-color: #E0E0E0;
+$divider-color: #F0F0F0;
+$background-color: #F8F8F8;
+$background-color-light: #FAFAFA;
+
+/* 字体大小 */
+$font-size-xs: 20rpx;
+$font-size-sm: 24rpx;
+$font-size-base: 28rpx;
+$font-size-lg: 32rpx;
+$font-size-xl: 36rpx;
+$font-size-xxl: 48rpx;
+
+/* 间距 */
+$spacing-xs: 8rpx;
+$spacing-sm: 12rpx;
+$spacing-base: 16rpx;
+$spacing-lg: 20rpx;
+$spacing-xl: 24rpx;
+
+/* 圆角 */
+$border-radius-sm: 8rpx;
+$border-radius-base: 12rpx;
+$border-radius-lg: 16rpx;
+
+/* 阴影 */
+$box-shadow-light: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+$box-shadow-base: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+$box-shadow-dark: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);

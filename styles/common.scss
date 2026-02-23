@@ -1,0 +1,145 @@
+/* 全局样式 */
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #F8F8F8;
+}
+
+/* 通用样式 */
+.container {
+  box-sizing: border-box;
+}
+
+/* 文本省略 */
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ellipsis-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Flex布局 */
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 间距 */
+.mt-10 {
+  margin-top: 10rpx;
+}
+
+.mt-20 {
+  margin-top: 20rpx;
+}
+
+.mb-10 {
+  margin-bottom: 10rpx;
+}
+
+.mb-20 {
+  margin-bottom: 20rpx;
+}
+
+.ml-10 {
+  margin-left: 10rpx;
+}
+
+.mr-10 {
+  margin-right: 10rpx;
+}
+
+.p-20 {
+  padding: 20rpx;
+}
+
+/* 颜色 */
+.text-primary {
+  color: #FF6B9D;
+}
+
+.text-success {
+  color: #52C41A;
+}
+
+.text-warning {
+  color: #FAAD14;
+}
+
+.text-danger {
+  color: #F5222D;
+}
+
+.text-gray {
+  color: #999;
+}
+
+/* 背景色 */
+.bg-primary {
+  background: #FF6B9D;
+}
+
+.bg-white {
+  background: #FFF;
+}
+
+/* 圆角 */
+.radius-8 {
+  border-radius: 8rpx;
+}
+
+.radius-12 {
+  border-radius: 12rpx;
+}
+
+.radius-16 {
+  border-radius: 16rpx;
+}
+
+/* 阴影 */
+.shadow {
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 按钮 */
+.btn {
+  padding: 24rpx 48rpx;
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFA5C0 100%);
+  color: #FFF;
+}
+
+.btn-default {
+  background: #FFF;
+  color: #333;
+  border: 1rpx solid #E0E0E0;
+}

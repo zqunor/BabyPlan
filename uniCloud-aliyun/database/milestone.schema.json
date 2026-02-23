@@ -1,0 +1,27 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "baby_id", "type", "title", "date"],
+  "permission": {
+    "read": "doc.user_id == auth.uid",
+    "create": "auth.uid != null",
+    "update": "doc.user_id == auth.uid",
+    "delete": "doc.user_id == auth.uid"
+  },
+  "properties": {
+    "_id": { "description": "ID" },
+    "user_id": { "bsonType": "string", "description": "用户ID", "foreignKey": "uni-id-users._id" },
+    "baby_id": { "bsonType": "string", "description": "宝宝ID", "foreignKey": "baby._id" },
+    "type": {
+      "bsonType": "string",
+      "description": "类型",
+      "enum": ["vaccine", "checkup", "growth", "moment", "daily"]
+    },
+    "title": { "bsonType": "string", "description": "标题" },
+    "content": { "bsonType": "string", "description": "内容" },
+    "date": { "bsonType": "string", "description": "日期 YYYY-MM-DD" },
+    "images": { "bsonType": "array", "description": "图片URL数组", "items": { "bsonType": "string" } },
+    "height": { "bsonType": "double", "description": "身高cm" },
+    "weight": { "bsonType": "double", "description": "体重kg" },
+    "created_at": { "bsonType": "timestamp", "description": "创建时间" }
+  }
+}

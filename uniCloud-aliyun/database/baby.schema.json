@@ -1,0 +1,20 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "name", "birthday"],
+  "permission": {
+    "read": "doc.user_id == auth.uid",
+    "create": "auth.uid != null",
+    "update": "doc.user_id == auth.uid",
+    "delete": "doc.user_id == auth.uid"
+  },
+  "properties": {
+    "_id": { "description": "ID" },
+    "user_id": { "bsonType": "string", "description": "用户ID", "foreignKey": "uni-id-users._id" },
+    "name": { "bsonType": "string", "description": "宝宝姓名", "trim": "both" },
+    "gender": { "bsonType": "int", "description": "性别 0女 1男", "enum": [0, 1] },
+    "birthday": { "bsonType": "string", "description": "生日 YYYY-MM-DD", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "avatar": { "bsonType": "string", "description": "头像云存储URL" },
+    "created_at": { "bsonType": "timestamp", "description": "创建时间" },
+    "updated_at": { "bsonType": "timestamp", "description": "更新时间" }
+  }
+}
