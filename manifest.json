@@ -37,6 +37,10 @@
     "router": {
       "mode": "hash",
       "base": "./"
+    },
+    "icons": {
+      "favicon": "/static/favicon-32.png",
+      "apple-touch-icon": "/static/apple-touch-icon.png"
     }
   },
   "uniCloud": {
