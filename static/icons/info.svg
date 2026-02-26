@@ -1,0 +1,8 @@
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <!-- Circle background -->
+  <circle cx="12" cy="12" r="10" fill="#3B82F6"/>
+  <!-- White "i" dot -->
+  <circle cx="12" cy="7.5" r="1.5" fill="white"/>
+  <!-- White "i" body -->
+  <rect x="10.5" y="10.5" width="3" height="7" rx="1" fill="white"/>
+</svg>

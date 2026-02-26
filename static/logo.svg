@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B9D"/>
+      <stop offset="50%" stop-color="#FF85B1"/>
+      <stop offset="100%" stop-color="#FFA5C0"/>
+    </linearGradient>
+    <linearGradient id="shieldInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF5F8"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="50%" stop-color="#FFEC80"/>
+      <stop offset="100%" stop-color="#FFD700"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DAA520"/>
+      <stop offset="100%" stop-color="#B8860B"/>
+    </linearGradient>
+    <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5A8A"/>
+      <stop offset="100%" stop-color="#FF6B9D"/>
+    </linearGradient>
+    <filter id="outerShadow">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#C0507A" flood-opacity="0.3"/>
+    </filter>
+    <filter id="innerGlow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+      <feFlood flood-color="#FF6B9D" flood-opacity="0.15"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="shieldClip">
+      <path d="M256 52 C256 52, 100 52, 80 52 C72 52, 66 58, 66 66 L66 240 C66 320, 140 400, 256 460 C372 400, 446 320, 446 240 L446 66 C446 58, 440 52, 432 52 C412 52, 256 52, 256 52Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 盾牌外框阴影 -->
+  <g filter="url(#outerShadow)">
+    <!-- 盾牌主体 - 经典盾形 -->
+    <path d="M256 48 C256 48, 96 48, 76 48 C66 48, 58 56, 58 66 L58 236 C58 320, 136 404, 256 468 C376 404, 454 320, 454 236 L454 66 C454 56, 446 48, 436 48 C416 48, 256 48, 256 48Z"
+          fill="url(#goldGrad)" stroke="url(#goldDark)" stroke-width="3"/>
+  </g>
+
+  <!-- 盾牌内层 - 白色主区域 -->
+  <path d="M256 72 C256 72, 108 72, 92 72 C84 72, 78 78, 78 86 L78 238 C78 312, 148 388, 256 444 C364 388, 434 312, 434 238 L434 86 C434 78, 428 72, 420 72 C404 72, 256 72, 256 72Z"
+        fill="url(#shieldInner)" stroke="#FFE0B2" stroke-width="1"/>
+
+  <!-- 金色装饰线 - 内边框 -->
+  <path d="M256 88 C256 88, 116 88, 102 88 C96 88, 92 92, 92 98 L92 238 C92 306, 156 376, 256 428 C356 376, 420 306, 420 238 L420 98 C420 92, 416 88, 410 88 C396 88, 256 88, 256 88Z"
+        fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- ===== 中心图案：宝宝脚丫在爱心中 ===== -->
+
+  <!-- 爱心 -->
+  <path d="M256 310
+           C256 310, 170 250, 170 200
+           C170 170, 195 148, 220 148
+           C238 148, 252 160, 256 168
+           C260 160, 274 148, 292 148
+           C317 148, 342 170, 342 200
+           C342 250, 256 310, 256 310Z"
+        fill="url(#heartGrad)" opacity="0.12"/>
+  <path d="M256 310
+           C256 310, 170 250, 170 200
+           C170 170, 195 148, 220 148
+           C238 148, 252 160, 256 168
+           C260 160, 274 148, 292 148
+           C317 148, 342 170, 342 200
+           C342 250, 256 310, 256 310Z"
+        fill="none" stroke="url(#heartGrad)" stroke-width="2.5"/>
+
+  <!-- 宝宝脚丫 - 左脚 -->
+  <g transform="translate(210, 185) rotate(-12)">
+    <!-- 脚掌 -->
+    <ellipse cx="28" cy="55" rx="22" ry="32" fill="url(#heartGrad)" opacity="0.85"/>
+    <!-- 脚趾 -->
+    <circle cx="12" cy="26" r="8" fill="url(#heartGrad)" opacity="0.85"/>
+    <circle cx="24" cy="20" r="8.5" fill="url(#heartGrad)" opacity="0.85"/>
+    <circle cx="37" cy="22" r="7.5" fill="url(#heartGrad)" opacity="0.85"/>
+    <circle cx="47" cy="30" r="6.5" fill="url(#heartGrad)" opacity="0.85"/>
+  </g>
+
+  <!-- 宝宝脚丫 - 右脚 -->
+  <g transform="translate(272, 185) rotate(12)">
+    <!-- 脚掌 -->
+    <ellipse cx="22" cy="55" rx="22" ry="32" fill="url(#heartGrad)" opacity="0.85"/>
+    <!-- 脚趾 -->
+    <circle cx="3" cy="30" r="6.5" fill="url(#heartGrad)" opacity="0.85"/>
+    <circle cx="13" cy="22" r="7.5" fill="url(#heartGrad)" opacity="0.85"/>
+    <circle cx="26" cy="20" r="8.5" fill="url(#heartGrad)" opacity="0.85"/>
+    <circle cx="38" cy="26" r="8" fill="url(#heartGrad)" opacity="0.85"/>
+  </g>
+
+  <!-- ===== 顶部皇冠装饰 ===== -->
+  <g transform="translate(214, 100)">
+    <path d="M0 36 L10 12 L24 28 L42 0 L60 28 L74 12 L84 36Z"
+          fill="url(#goldGrad)" stroke="url(#goldDark)" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- 皇冠底座 -->
+    <rect x="2" y="36" width="80" height="10" rx="3" fill="url(#goldGrad)" stroke="url(#goldDark)" stroke-width="1"/>
+    <!-- 宝石 -->
+    <circle cx="42" cy="24" r="5" fill="#FF6B9D" stroke="#FF5A8A" stroke-width="0.8"/>
+    <circle cx="20" cy="28" r="3.5" fill="#FF85B1" stroke="#FF6B9D" stroke-width="0.8"/>
+    <circle cx="64" cy="28" r="3.5" fill="#FF85B1" stroke="#FF6B9D" stroke-width="0.8"/>
+  </g>
+
+  <!-- ===== 底部文字区域 ===== -->
+  <!-- 装饰横线 -->
+  <line x1="150" y1="345" x2="230" y2="345" stroke="url(#goldGrad)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="282" y1="345" x2="362" y2="345" stroke="url(#goldGrad)" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- 中间小菱形 -->
+  <rect x="251" y="340" width="10" height="10" rx="1" fill="url(#goldGrad)" transform="rotate(45, 256, 345)"/>
+
+  <!-- 底部文字 BABY PLAN -->
+  <text x="256" y="385" text-anchor="middle" font-family="'Georgia', 'Times New Roman', serif" font-size="32" font-weight="bold" letter-spacing="6" fill="url(#goldDark)">BABY PLAN</text>
+
+  <!-- 底部小字 -->
+  <text x="256" y="410" text-anchor="middle" font-family="'Georgia', 'Times New Roman', serif" font-size="14" letter-spacing="3" fill="#C0A060" opacity="0.8">EST. 2025</text>
+
+  <!-- ===== 盾牌两侧月桂叶装饰 ===== -->
+  <!-- 左侧月桂 -->
+  <g opacity="0.7">
+    <path d="M68 340 Q50 320, 55 295" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="48" cy="310" rx="10" ry="18" fill="url(#goldGrad)" opacity="0.4" transform="rotate(20, 48, 310)"/>
+    <ellipse cx="42" cy="335" rx="10" ry="16" fill="url(#goldGrad)" opacity="0.35" transform="rotate(35, 42, 335)"/>
+    <ellipse cx="52" cy="288" rx="9" ry="15" fill="url(#goldGrad)" opacity="0.35" transform="rotate(5, 52, 288)"/>
+  </g>
+  <!-- 右侧月桂 -->
+  <g opacity="0.7">
+    <path d="M444 340 Q462 320, 457 295" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="464" cy="310" rx="10" ry="18" fill="url(#goldGrad)" opacity="0.4" transform="rotate(-20, 464, 310)"/>
+    <ellipse cx="470" cy="335" rx="10" ry="16" fill="url(#goldGrad)" opacity="0.35" transform="rotate(-35, 470, 335)"/>
+    <ellipse cx="460" cy="288" rx="9" ry="15" fill="url(#goldGrad)" opacity="0.35" transform="rotate(-5, 460, 288)"/>
+  </g>
+
+</svg>

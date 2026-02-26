@@ -1,0 +1,12 @@
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <!-- Camera body -->
+  <rect x="2" y="7" width="20" height="13" rx="3" fill="#6B7280"/>
+  <!-- Top bump -->
+  <rect x="8" y="4" width="8" height="4" rx="1.5" fill="#6B7280"/>
+  <!-- Lens outer -->
+  <circle cx="12" cy="13.5" r="4.5" fill="#4B5563"/>
+  <!-- Lens white ring -->
+  <circle cx="12" cy="13.5" r="3.2" fill="none" stroke="white" stroke-width="1.5"/>
+  <!-- Lens inner -->
+  <circle cx="12" cy="13.5" r="1.5" fill="white"/>
+</svg>

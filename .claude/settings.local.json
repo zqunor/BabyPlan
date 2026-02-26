@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(~/.zshrc)",
+      "Bash(python3:*)",
+      "Bash(find:*)",
+      "Bash(du:*)",
+      "Bash(xargs ls:*)",
+      "Bash(echo:*)",
+      "Bash(ls:*)",
+      "Bash(node:*)",
+      "Bash(npm run build:mp-weixin:*)",
+      "Bash(npx uni build:*)",
+      "Bash(UNI_INPUT_DIR=./ npx uni build:*)",
+      "Bash(UNI_INPUT_DIR=./ node:*)",
+      "Bash(pnpm run build:mp-weixin:*)",
+      "Bash(/bin/echo:*)",
+      "WebFetch(domain:developers.weixin.qq.com)",
+      "Bash(file:*)"
+    ]
+  }
+}

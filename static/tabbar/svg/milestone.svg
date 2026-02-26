@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="81" height="81">
+  <!-- 花盆 -->
+  <path d="M8 18h8l-1 3H9l-1-3z" fill="none" stroke="#999999" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- 土壤线 -->
+  <line x1="7.5" y1="18" x2="16.5" y2="18" stroke="#999999" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- 茎 -->
+  <path d="M12 18V10" fill="none" stroke="#999999" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- 左叶子 -->
+  <path d="M12 14c-3-0.5-4-3-4-5 2.5 0.2 4 2 4 5z" fill="none" stroke="#999999" stroke-width="1.4" stroke-linejoin="round"/>
+  <!-- 右叶子 -->
+  <path d="M12 10c3-0.5 4-3 4-5-2.5 0.2-4 2-4 5z" fill="none" stroke="#999999" stroke-width="1.4" stroke-linejoin="round"/>
+</svg>

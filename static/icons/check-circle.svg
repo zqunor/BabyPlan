@@ -1,0 +1,6 @@
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <!-- Circle -->
+  <circle cx="12" cy="12" r="10" fill="#22C55E"/>
+  <!-- White checkmark -->
+  <polyline points="7,12.5 10.5,16 17,8.5" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

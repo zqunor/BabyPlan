@@ -39,6 +39,11 @@ export const useUserStore = defineStore('user', () => {
     uni.removeStorageSync('user_info')
     if (isCloud()) {
       uni.reLaunch({ url: '/pages/login/index' })
+    } else {
+      uni.showToast({ title: '已退出登录', icon: 'success' })
+      setTimeout(() => {
+        uni.reLaunch({ url: '/pages/index/index' })
+      }, 500)
     }
   }
 

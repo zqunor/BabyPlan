@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 听诊器/体检 -->
+  <path d="M4 15V9a4 4 0 0 1 4-4h0"/>
+  <path d="M20 15V9a4 4 0 0 0-4-4h0"/>
+  <circle cx="12" cy="18" r="3"/>
+  <path d="M4 15a8 8 0 0 0 16 0"/>
+  <line x1="12" y1="15" x2="12" y2="18"/>
+</svg>

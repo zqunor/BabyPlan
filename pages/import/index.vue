@@ -11,10 +11,10 @@
     <!-- Step 1: 选择模块 -->
     <view v-if="step === 1" class="step-content">
       <view class="tip-bar">
-        <text class="tip-text">💡 导入为增量添加，不会覆盖已有数据，请避免重复导入</text>
+        <text class="tip-text"><image src="/static/icons/lightbulb.svg" class="tip-icon" /> 导入为增量添加，不会覆盖已有数据，请避免重复导入</text>
       </view>
       <view v-for="key in moduleKeys" :key="key" :class="['module-card', { selected: selectedModule === key }]" @click="selectedModule = key">
-        <text class="module-icon">{{ MODULE_INFO[key].icon }}</text>
+        <image :src="MODULE_INFO[key].svgIcon" class="module-svg" />
         <text class="module-name">{{ MODULE_INFO[key].name }}</text>
       </view>
       <!-- 格式说明 -->
@@ -44,7 +44,7 @@
     <!-- Step 2: 上传文件 -->
     <view v-if="step === 2" class="step-content">
       <view class="upload-area" @click="pickFile">
-        <text class="upload-icon">📄</text>
+        <image src="/static/icons/document.svg" class="upload-svg" />
         <text class="upload-text">{{ fileName || '点击选择 CSV 文件' }}</text>
       </view>
       <view class="bottom-bar">
@@ -56,8 +56,8 @@
     <!-- Step 3: 预览确认 -->
     <view v-if="step === 3" class="step-content">
       <view class="summary-bar">
-        <text class="summary-ok">✅ {{ validRows.length }} 条有效</text>
-        <text v-if="errorRows.length" class="summary-err">❌ {{ errorRows.length }} 条有误</text>
+        <text class="summary-ok"><image src="/static/icons/check-circle.svg" class="summary-icon" /> {{ validRows.length }} 条有效</text>
+        <text v-if="errorRows.length" class="summary-err"><image src="/static/icons/cross-circle.svg" class="summary-icon" /> {{ errorRows.length }} 条有误</text>
       </view>
       <!-- 有效数据预览 -->
       <view v-if="validRows.length" class="preview-section">
@@ -101,7 +101,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { parseCSV, validateExpenseRows, validateMilestoneRows, validatePiggybankRows, generateTemplate, downloadCSV, MODULE_INFO } from '@/utils/csvParser'
+import { parseCSV, validateExpenseRows, validateMilestoneRows, validatePiggybankRows, generateTemplate, downloadCSV, MODULE_INFO } from './csvParser'
 import { useExpenseStore } from '@/stores/expense'
 import { useMilestoneStore } from '@/stores/milestone'
 import { usePiggyBankStore } from '@/stores/piggyBank'
@@ -200,7 +200,7 @@ const onFinish = () => {
 .step-content { padding: 10rpx 0; }
 .module-card { display: flex; align-items: center; background: #fff; border-radius: 16rpx; padding: 30rpx; margin-bottom: 16rpx; border: 2rpx solid #eee; }
 .module-card.selected { border-color: #FF6B9D; background: #FFF5F8; }
-.module-icon { font-size: 40rpx; margin-right: 20rpx; }
+.module-svg { width: 40rpx; height: 40rpx; margin-right: 20rpx; }
 .module-name { font-size: 30rpx; color: #333; }
 .format-card { background: #fff; border-radius: 16rpx; padding: 24rpx; margin-top: 20rpx; }
 .format-title { font-size: 28rpx; font-weight: bold; color: #333; margin-bottom: 16rpx; }
@@ -208,14 +208,16 @@ const onFinish = () => {
 .format-label { font-size: 24rpx; color: #999; min-width: 140rpx; }
 .format-value { font-size: 24rpx; color: #333; flex: 1; }
 .format-actions { margin-top: 16rpx; }
-.tip-bar { background: #FFF8E6; border-radius: 12rpx; padding: 16rpx 20rpx; margin-bottom: 16rpx; }
-.tip-text { font-size: 24rpx; color: #B8860B; }
+.tip-bar { background: #FFF8E6; border-radius: 12rpx; padding: 16rpx 20rpx; margin-bottom: 16rpx; display: flex; align-items: center; }
+.tip-icon { width: 28rpx; height: 28rpx; margin-right: 8rpx; vertical-align: middle; }
+.tip-text { font-size: 24rpx; color: #B8860B; display: flex; align-items: center; }
 .upload-area { background: #fff; border-radius: 16rpx; padding: 60rpx; display: flex; flex-direction: column; align-items: center; border: 2rpx dashed #ccc; margin-bottom: 20rpx; }
-.upload-icon { font-size: 60rpx; margin-bottom: 16rpx; }
+.upload-svg { width: 80rpx; height: 80rpx; margin-bottom: 16rpx; }
 .upload-text { font-size: 26rpx; color: #999; }
 .summary-bar { display: flex; gap: 30rpx; padding: 20rpx; background: #fff; border-radius: 16rpx; margin-bottom: 16rpx; }
-.summary-ok { font-size: 28rpx; color: #52C41A; }
-.summary-err { font-size: 28rpx; color: #FF4D4F; }
+.summary-ok { font-size: 28rpx; color: #52C41A; display: flex; align-items: center; }
+.summary-err { font-size: 28rpx; color: #FF4D4F; display: flex; align-items: center; }
+.summary-icon { width: 32rpx; height: 32rpx; margin-right: 8rpx; }
 .preview-section { background: #fff; border-radius: 16rpx; padding: 20rpx; margin-bottom: 16rpx; }
 .preview-title { font-size: 26rpx; font-weight: bold; color: #333; margin-bottom: 12rpx; }
 .preview-table { white-space: nowrap; }

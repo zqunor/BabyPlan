@@ -1,0 +1,11 @@
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <!-- Link 1 -->
+  <rect x="2" y="8.5" width="11" height="7" rx="3.5" fill="#3B82F6"/>
+  <rect x="4" y="10.5" width="7" height="3" rx="1.5" fill="white"/>
+  <!-- Link 2 -->
+  <rect x="11" y="8.5" width="11" height="7" rx="3.5" fill="#3B82F6"/>
+  <rect x="13" y="10.5" width="7" height="3" rx="1.5" fill="white"/>
+  <!-- Overlap connection -->
+  <rect x="10" y="8.5" width="4" height="7" rx="0" fill="#3B82F6"/>
+  <rect x="10" y="10.5" width="4" height="3" rx="0" fill="white"/>
+</svg>

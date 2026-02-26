@@ -1,0 +1,10 @@
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <!-- Door -->
+  <rect x="3" y="3" width="11" height="18" rx="2" fill="#E11D48"/>
+  <!-- Door handle -->
+  <circle cx="11" cy="12" r="1.2" fill="white"/>
+  <!-- Arrow shaft -->
+  <line x1="14" y1="12" x2="21" y2="12" stroke="#E11D48" stroke-width="2" stroke-linecap="round"/>
+  <!-- Arrow head -->
+  <polyline points="18,9 21,12 18,15" stroke="#E11D48" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

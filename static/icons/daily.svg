@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 购物袋 -->
+  <rect x="4" y="8" width="16" height="13" rx="3"/>
+  <path d="M8 8V6a4 4 0 0 1 8 0v2"/>
+  <circle cx="12" cy="14.5" r="1.5"/>
+</svg>

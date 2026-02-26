@@ -2,6 +2,8 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { useBabyStore } from './baby'
 import { expenseApi } from '@/api/expense'
+import { isDemoBaby } from '@/utils/constants'
+import { DEMO_EXPENSES } from '@/utils/demoData'
 
 export const useExpenseStore = defineStore('expense', () => {
   const expenses = ref([])
@@ -9,6 +11,7 @@ export const useExpenseStore = defineStore('expense', () => {
   const loading = ref(false)
 
   const currentBabyExpenses = computed(() => {
+    if (isDemoBaby(babyStore.currentBabyId)) return DEMO_EXPENSES
     return expenses.value.filter(e => e.baby_id === babyStore.currentBabyId)
   })
 
@@ -21,6 +24,10 @@ export const useExpenseStore = defineStore('expense', () => {
   })
 
   const addExpense = async (expense) => {
+    if (isDemoBaby(babyStore.currentBabyId)) {
+      uni.showToast({ title: '示例数据不可修改', icon: 'none' })
+      return
+    }
     const newExpense = await expenseApi.add({
       ...expense,
       baby_id: babyStore.currentBabyId
@@ -31,6 +38,10 @@ export const useExpenseStore = defineStore('expense', () => {
   }
 
   const updateExpense = async (id, data) => {
+    if (isDemoBaby(babyStore.currentBabyId)) {
+      uni.showToast({ title: '示例数据不可修改', icon: 'none' })
+      return
+    }
     await expenseApi.update({ _id: id, ...data })
     const index = expenses.value.findIndex(e => e._id === id)
     if (index !== -1) {
@@ -40,6 +51,10 @@ export const useExpenseStore = defineStore('expense', () => {
   }
 
   const deleteExpense = async (id) => {
+    if (isDemoBaby(babyStore.currentBabyId)) {
+      uni.showToast({ title: '示例数据不可修改', icon: 'none' })
+      return
+    }
     await expenseApi.delete(id)
     expenses.value = expenses.value.filter(e => e._id !== id)
     saveCache()
@@ -58,6 +73,24 @@ export const useExpenseStore = defineStore('expense', () => {
       const list = await expenseApi.list(babyStore.currentBabyId)
       expenses.value = list
       saveCache()
+
+      // 一次性迁移：daily → diaper
+      const migrated = uni.getStorageSync('migrated_daily_to_diaper')
+      if (!migrated) {
+        const dailyItems = expenses.value.filter(e => e.category === 'daily')
+        if (dailyItems.length > 0) {
+          for (const item of dailyItems) {
+            try {
+              await expenseApi.update({ _id: item._id, category: 'diaper' })
+              item.category = 'diaper'
+            } catch (err) {
+              console.error('migrate daily→diaper failed:', item._id, err)
+            }
+          }
+          saveCache()
+        }
+        uni.setStorageSync('migrated_daily_to_diaper', true)
+      }
     } catch (e) {
       console.error('loadExpenses error:', e)
     } finally {
@@ -66,6 +99,10 @@ export const useExpenseStore = defineStore('expense', () => {
   }
 
   const batchAddExpenses = async (items) => {
+    if (isDemoBaby(babyStore.currentBabyId)) {
+      uni.showToast({ title: '示例数据不可修改', icon: 'none' })
+      return []
+    }
     const results = []
     for (const item of items) {
       try {

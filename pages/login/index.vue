@@ -1,14 +1,14 @@
 <template>
   <view class="container">
     <view class="logo-section">
-      <text class="logo-icon">👶</text>
+      <image src="/static/logo.png" class="logo-img" />
       <text class="logo-title">宝贝计划</text>
       <text class="logo-desc">记录宝宝的每一步成长</text>
     </view>
 
     <view class="login-section">
       <!-- #ifdef MP-WEIXIN -->
-      <button class="login-btn wx-btn" open-type="getPhoneNumber" @getphonenumber="wxLogin">
+      <button class="login-btn wx-btn" :disabled="!agreed" :class="{ 'btn-disabled': !agreed }" open-type="getPhoneNumber" @getphonenumber="wxLogin">
         微信一键登录
       </button>
       <!-- #endif -->
@@ -28,27 +28,47 @@
             </view>
           </view>
         </view>
-        <view class="login-btn phone-btn" @click="phoneLogin">
+        <view class="login-btn phone-btn" :class="{ 'btn-disabled': !agreed }" @click="phoneLogin">
           <text>登录</text>
         </view>
       </view>
       <!-- #endif -->
+
+      <view class="skip-btn" @click="skipLogin">
+        <text>跳过登录，本地使用</text>
+      </view>
+
+      <view class="agreement-row" @click="agreed = !agreed">
+        <view class="checkbox" :class="{ checked: agreed }">
+          <image v-if="agreed" src="/static/icons/check-circle.svg" class="check-icon" />
+        </view>
+        <text class="agreement-text">我已阅读并同意《用户协议》和《隐私政策》</text>
+      </view>
     </view>
   </view>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onUnmounted } from 'vue'
 import { useUserStore } from '@/stores/user'
 
 const userStore = useUserStore()
 const phone = ref('')
 const code = ref('')
 const countdown = ref(0)
+const agreed = ref(false)
 let timer = null
+
+const skipLogin = () => {
+  uni.reLaunch({ url: '/pages/index/index' })
+}
 
 // 微信小程序登录
 const wxLogin = async (e) => {
+  if (!agreed.value) {
+    uni.showToast({ title: '请先同意隐私协议', icon: 'none' })
+    return
+  }
   if (e.detail.errMsg !== 'getPhoneNumber:ok') return
   uni.showLoading({ title: '登录中...' })
   try {
@@ -96,6 +116,10 @@ const sendCode = async () => {
 
 // 手机号验证码登录
 const phoneLogin = async () => {
+  if (!agreed.value) {
+    uni.showToast({ title: '请先同意隐私协议', icon: 'none' })
+    return
+  }
   if (!/^1\d{10}$/.test(phone.value)) {
     uni.showToast({ title: '请输入正确手机号', icon: 'none' })
     return
@@ -123,12 +147,16 @@ const phoneLogin = async () => {
     uni.hideLoading()
   }
 }
+
+onUnmounted(() => {
+  if (timer) clearInterval(timer)
+})
 </script>
 
 <style lang="scss" scoped>
 .container {
   min-height: 100vh;
-  background: #FFF;
+  background: linear-gradient(180deg, #fdf2f8 0%, #fbe8f0 40%, #fde8ef 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -142,8 +170,10 @@ const phoneLogin = async () => {
   margin-bottom: 80rpx;
 }
 
-.logo-icon {
-  font-size: 120rpx;
+.logo-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 32rpx;
   margin-bottom: 20rpx;
 }
 
@@ -231,5 +261,48 @@ const phoneLogin = async () => {
   &.disabled {
     background: #CCC;
   }
+}
+
+.btn-disabled {
+  opacity: 0.5;
+}
+
+.skip-btn {
+  margin-top: 32rpx;
+  text-align: center;
+  text {
+    font-size: 28rpx;
+    color: #9ca3af;
+  }
+}
+
+.agreement-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 40rpx;
+  gap: 12rpx;
+}
+.checkbox {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 18rpx;
+  border: 2rpx solid #d1d5db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  &.checked {
+    border-color: #FF6B9D;
+    background: rgba(255, 107, 157, 0.1);
+  }
+}
+.check-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+.agreement-text {
+  font-size: 24rpx;
+  color: #9ca3af;
 }
 </style>

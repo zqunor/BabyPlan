@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 鞭炮主体 -->
+  <rect x="8" y="5" width="8" height="14" rx="1"/>
+  <!-- 装饰金边 -->
+  <path d="M8 8h8M8 16h8"/>
+  <!-- 引线 -->
+  <path d="M12 5V2"/>
+  <!-- 底部绳结/穗子 -->
+  <path d="M12 19v3"/>
+  <path d="M10 22l2-1 2 1"/>
+</svg>

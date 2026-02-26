@@ -1,0 +1,6 @@
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <!-- Shield shape -->
+  <path d="M12,1 L3,5 L3,11 C3,17 7,21 12,23 C17,21 21,17 21,11 L21,5 Z" fill="#F59E0B"/>
+  <!-- White checkmark -->
+  <polyline points="8,12 11,15.5 16.5,9" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

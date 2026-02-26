@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="81" height="81">
+  <!-- 头部 -->
+  <circle cx="12" cy="8" r="4" fill="none" stroke="#FF6B9D" stroke-width="1.8"/>
+  <!-- 身体 -->
+  <path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7" fill="none" stroke="#FF6B9D" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 微笑 -->
+  <path d="M10 9c0.5 1 1.5 1.5 2 1.5s1.5-0.5 2-1.5" fill="none" stroke="#FF6B9D" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- 腮红 -->
+  <circle cx="9" cy="9.5" r="0.8" fill="#FECDD3"/>
+  <circle cx="15" cy="9.5" r="0.8" fill="#FECDD3"/>
+</svg>

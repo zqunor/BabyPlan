@@ -136,19 +136,19 @@ export function downloadCSV(text, filename) {
 
 export const MODULE_INFO = {
   expense: {
-    name: '支出记录', icon: '💰',
+    name: '支出记录', icon: '', svgIcon: '/static/icons/money.svg',
     columns: ['日期', '分类', '金额', '备注'],
     required: ['日期', '分类', '金额'],
     enums: { '分类': Object.keys(EXPENSE_CATEGORY_MAP) }
   },
   milestone: {
-    name: '成长记录', icon: '📝',
+    name: '成长记录', icon: '', svgIcon: '/static/icons/note.svg',
     columns: ['日期', '类型', '标题', '内容', '身高cm', '体重kg'],
     required: ['日期', '类型', '标题'],
     enums: { '类型': Object.keys(MILESTONE_TYPE_MAP) }
   },
   piggybank: {
-    name: '小金库', icon: '🐷',
+    name: '小金库', icon: '', svgIcon: '/static/icons/piggy-in.svg',
     columns: ['日期', '类型', '金额', '来源', '标题', '备注'],
     required: ['日期', '类型', '金额'],
     enums: { '类型': Object.keys(PIGGYBANK_TYPE_MAP), '来源': Object.keys(PIGGYBANK_SOURCE_MAP) }

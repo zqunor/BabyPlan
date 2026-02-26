@@ -2,6 +2,8 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { useBabyStore } from './baby'
 import { piggybankApi } from '@/api/piggybank'
+import { isDemoBaby } from '@/utils/constants'
+import { DEMO_PIGGYBANK } from '@/utils/demoData'
 
 export const usePiggyBankStore = defineStore('piggyBank', () => {
   const records = ref([])
@@ -9,6 +11,9 @@ export const usePiggyBankStore = defineStore('piggyBank', () => {
   const loading = ref(false)
 
   const currentBabyRecords = computed(() => {
+    if (isDemoBaby(babyStore.currentBabyId)) {
+      return [...DEMO_PIGGYBANK].sort((a, b) => new Date(b.date) - new Date(a.date))
+    }
     return records.value
       .filter(r => r.baby_id === babyStore.currentBabyId)
       .sort((a, b) => new Date(b.date) - new Date(a.date))
@@ -21,6 +26,10 @@ export const usePiggyBankStore = defineStore('piggyBank', () => {
   })
 
   const addRecord = async (record) => {
+    if (isDemoBaby(babyStore.currentBabyId)) {
+      uni.showToast({ title: '示例数据不可修改', icon: 'none' })
+      return
+    }
     const newRecord = await piggybankApi.add({
       ...record,
       baby_id: babyStore.currentBabyId
@@ -31,6 +40,10 @@ export const usePiggyBankStore = defineStore('piggyBank', () => {
   }
 
   const updateRecord = async (id, data) => {
+    if (isDemoBaby(babyStore.currentBabyId)) {
+      uni.showToast({ title: '示例数据不可修改', icon: 'none' })
+      return
+    }
     await piggybankApi.update({ _id: id, ...data })
     const index = records.value.findIndex(r => r._id === id)
     if (index !== -1) {
@@ -40,6 +53,10 @@ export const usePiggyBankStore = defineStore('piggyBank', () => {
   }
 
   const deleteRecord = async (id) => {
+    if (isDemoBaby(babyStore.currentBabyId)) {
+      uni.showToast({ title: '示例数据不可修改', icon: 'none' })
+      return
+    }
     await piggybankApi.delete(id)
     records.value = records.value.filter(r => r._id !== id)
     saveCache()
@@ -66,6 +83,10 @@ export const usePiggyBankStore = defineStore('piggyBank', () => {
   }
 
   const batchAddRecords = async (items) => {
+    if (isDemoBaby(babyStore.currentBabyId)) {
+      uni.showToast({ title: '示例数据不可修改', icon: 'none' })
+      return []
+    }
     const results = []
     for (const item of items) {
       try {

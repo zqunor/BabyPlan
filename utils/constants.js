@@ -1,38 +1,43 @@
+export const DEMO_BABY_ID = '__demo__'
+
+export const isDemoBaby = (id) => id === DEMO_BABY_ID
+
 export const EXPENSE_CATEGORIES = [
-  { id: 'food', name: '饮食', icon: '🍼', color: '#FF6B9D' },
-  { id: 'daily', name: '日用', icon: '🧷', color: '#52C41A' },
-  { id: 'medical', name: '医疗', icon: '💊', color: '#1890FF' },
-  { id: 'education', name: '教育', icon: '📚', color: '#722ED1' },
-  { id: 'toy', name: '玩具', icon: '🧸', color: '#FA8C16' },
-  { id: 'clothes', name: '衣物', icon: '👕', color: '#13C2C2' },
-  { id: 'other', name: '其他', icon: '📦', color: '#8C8C8C' }
+  { id: 'food', name: '奶粉', icon: '🍼', svgIcon: '/static/icons/formula.svg', color: '#FF6B9D' },
+  { id: 'daily', name: '日用', icon: '🧷', svgIcon: '/static/icons/daily.svg', color: '#52C41A' },
+  { id: 'diaper', name: '尿不湿', icon: '🧷', svgIcon: '/static/icons/diaper.svg', color: '#A78BFA' },
+  { id: 'medical', name: '医疗', icon: '💊', svgIcon: '/static/icons/medical.svg', color: '#1890FF' },
+  { id: 'education', name: '教育', icon: '📚', svgIcon: '/static/icons/education.svg', color: '#722ED1' },
+  { id: 'toy', name: '玩具', icon: '🧸', svgIcon: '/static/icons/toy.svg', color: '#FA8C16' },
+  { id: 'clothes', name: '衣物', icon: '👕', svgIcon: '/static/icons/clothes.svg', color: '#13C2C2' },
+  { id: 'other', name: '其他', icon: '📦', svgIcon: '/static/icons/package.svg', color: '#8C8C8C' }
 ]
 
 export const MILESTONE_TYPES = [
-  { id: 'vaccine', name: '疫苗接种', icon: '💉' },
-  { id: 'checkup', name: '体检', icon: '🏥' },
-  { id: 'growth', name: '身高体重', icon: '📏' },
-  { id: 'moment', name: '重要时刻', icon: '⭐' },
-  { id: 'daily', name: '日常记录', icon: '📝' }
+  { id: 'vaccine', name: '疫苗接种', icon: '💉', svgIcon: '/static/icons/vaccine.svg' },
+  { id: 'checkup', name: '体检', icon: '🏥', svgIcon: '/static/icons/checkup.svg' },
+  { id: 'growth', name: '身高体重', icon: '📏', svgIcon: '/static/icons/ruler.svg' },
+  { id: 'moment', name: '重要时刻', icon: '⭐', svgIcon: '/static/icons/star.svg' },
+  { id: 'daily', name: '日常记录', icon: '📝', svgIcon: '/static/icons/note.svg' }
 ]
 
 export const PIGGYBANK_SOURCES = [
-  { id: 'birth_gift', name: '生娃人情', icon: '👶' },
-  { id: 'hundred_days', name: '百天人情', icon: '🎂' },
-  { id: 'first_birthday', name: '周岁人情', icon: '🎉' },
-  { id: 'new_year', name: '过年红包', icon: '🧨' },
-  { id: 'lucky_money', name: '压岁钱', icon: '🧧' },
-  { id: 'gift', name: '礼金', icon: '🎁' },
-  { id: 'allowance', name: '零花钱', icon: '💰' },
-  { id: 'other', name: '其他', icon: '📦' }
+  { id: 'birth_gift', name: '生娃人情', icon: '👶', svgIcon: '/static/icons/baby.svg' },
+  { id: 'hundred_days', name: '百天人情', icon: '🎂', svgIcon: '/static/icons/cake.svg' },
+  { id: 'first_birthday', name: '周岁人情', icon: '🎉', svgIcon: '/static/icons/party.svg' },
+  { id: 'new_year', name: '过年红包', icon: '🧨', svgIcon: '/static/icons/firecracker.svg' },
+  { id: 'lucky_money', name: '压岁钱', icon: '🧧', svgIcon: '/static/icons/red-envelope.svg' },
+  { id: 'gift', name: '礼金', icon: '🎁', svgIcon: '/static/icons/gift.svg' },
+  { id: 'allowance', name: '零花钱', icon: '💰', svgIcon: '/static/icons/money.svg' },
+  { id: 'other', name: '其他', icon: '📦', svgIcon: '/static/icons/package.svg' }
 ]
 
 export const PIGGYBANK_EVENTS = [
-  { id: 'birth', name: '生娃', defaultSource: 'birth_gift', icon: '👶' },
-  { id: 'hundred_days', name: '百天', defaultSource: 'hundred_days', icon: '🎂' },
-  { id: 'first_birthday', name: '周岁', defaultSource: 'first_birthday', icon: '🎉' },
-  { id: 'new_year', name: '过年', defaultSource: 'new_year', icon: '🧨' },
-  { id: 'other', name: '其他', defaultSource: 'other', icon: '📦' }
+  { id: 'birth', name: '生娃', defaultSource: 'birth_gift', icon: '👶', svgIcon: '/static/icons/baby.svg' },
+  { id: 'hundred_days', name: '百天', defaultSource: 'hundred_days', icon: '🎂', svgIcon: '/static/icons/cake.svg' },
+  { id: 'first_birthday', name: '周岁', defaultSource: 'first_birthday', icon: '🎉', svgIcon: '/static/icons/party.svg' },
+  { id: 'new_year', name: '过年', defaultSource: 'new_year', icon: '🧨', svgIcon: '/static/icons/firecracker.svg' },
+  { id: 'other', name: '其他', defaultSource: 'other', icon: '📦', svgIcon: '/static/icons/package.svg' }
 ]
 
 export const formatDate = (date) => {
